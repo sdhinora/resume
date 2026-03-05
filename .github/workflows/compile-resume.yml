@@ -26,7 +26,7 @@ jobs:
         with:
           files: resume.pdf
           tag_name: latest
-          name: Latest Resume Build
+          name: Resume
           body: "Auto-generated resume from the latest commit to main."
           draft: false
           prerelease: false
