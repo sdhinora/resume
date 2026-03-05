@@ -1,4 +1,4 @@
-name: Compile Resume
+name: Update Latest Resume
 
 on:
   push:
@@ -7,8 +7,10 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  release:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -19,8 +21,14 @@ jobs:
       - name: Compile PDF
         run: typst compile resume.typ resume.pdf
 
-      - name: Upload PDF Artifact
-        uses: actions/upload-artifact@v4
+      - name: Update Latest Release
+        uses: softprops/action-gh-release@v2
         with:
-          name: resume
-          path: resume.pdf
+          files: resume.pdf
+          tag_name: latest
+          name: Latest Resume Build
+          body: "Auto-generated resume from the latest commit to main."
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
