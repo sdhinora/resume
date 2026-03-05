@@ -1,0 +1,10 @@
+# --- Typst / Resume Outputs ---
+# Ignore the compiled PDF to keep the repo lightweight
+*.pdf
+
+# --- IDEs / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
