@@ -1,3 +1,4 @@
+// can be edited using: https://typst.app/play/
 #import "@preview/basic-resume:0.2.8": *
 
 // Personal information
